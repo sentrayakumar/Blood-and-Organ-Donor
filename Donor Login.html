@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- SHARED STYLES --- */
+        :root {
+            --primary-red: #c91c1c;
+            --dark-red: #a81212;
+            --light-gray: #e6e6e6;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #fff; color: var(--text-dark); display: flex; flex-direction: column; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        
+        /* Header */
+        header { background-color: var(--primary-red); color: white; padding: 10px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-size: 2rem; display: flex; align-items: center; }
+        .nav-links { display: flex; gap: 20px; font-weight: 500; font-size: 0.95rem; }
+        .nav-links li:hover { text-decoration: underline; }
+        .search-container { display: flex; align-items: center; gap: 15px; }
+        .search-bar { padding: 6px 10px; border-radius: 4px; border: none; background: #ccc; width: 200px; }
+
+        /* Footer */
+        footer { background-color: var(--primary-red); color: white; margin-top: auto; padding-top: 40px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; padding: 0 20px 40px; }
+        .footer-col h3 { font-size: 1.1rem; margin-bottom: 20px; font-weight: 600; }
+        .footer-col ul li { margin-bottom: 10px; font-size: 0.9rem; }
+        .contact-row { display: flex; gap: 10px; margin-bottom: 15px; font-size: 0.9rem; }
+        .copyright { border-top: 1px solid rgba(255,255,255,0.3); padding: 20px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; font-size: 0.85rem; }
+        .socials a { margin-left: 15px; font-size: 1.2rem; }
+
+        /* --- LOGIN PAGE SPECIFIC --- */
+        .main-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Center vertically */
+            padding: 60px 20px;
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 900px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            border-radius: 4px;
+            padding: 40px;
+        }
+
+        .login-header {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .login-content {
+            display: flex;
+            gap: 50px;
+        }
+
+        /* Left Side: Login Box */
+        .login-box {
+            background-color: var(--light-gray);
+            padding: 40px;
+            border-radius: 5px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid #ccc;
+        }
+
+        .login-box label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .otp-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .otp-row input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+        }
+
+        .btn-red {
+            background-color: #b71c1c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-red:hover { background-color: #900000; }
+
+        /* Right Side: Register Info */
+        .register-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .register-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .benefits-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .benefits-list i {
+            color: #4CAF50; /* Green checkmark */
+            font-size: 1.1rem;
+        }
+
+        .register-btn-container {
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .login-content { flex-direction: column; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo"><i class="fa-solid fa-hand-holding-heart"></i></div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Looking For Blood</a></li>
+                <li><a href="#">Organ Donation</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Search">
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="login-card">
+            <h2 class="login-header">Donor Login</h2>
+            
+            <div class="login-content">
+                <div class="login-box">
+                    <label>Enter Mobile No. :</label>
+                    <div class="otp-row">
+                        <input type="text" placeholder="Enter Mobile No">
+                        <button class="btn-red">Generate OTP</button>
+                    </div>
+                </div>
+
+                <div class="register-info">
+                    <h3>Register Now</h3>
+                    <ul class="benefits-list">
+                        <li><i class="fa-solid fa-check"></i> View/Add Your Donations</li>
+                        <li><i class="fa-solid fa-check"></i> Update Your Profile</li>
+                        <li><i class="fa-solid fa-check"></i> Manage Your Account</li>
+                    </ul>
+                    <div class="register-btn-container">
+                        <button class="btn-red" style="width: 100%;">Register Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="Looking For a Blood.html">Looking for Blood</a></li>
+                    <li><a href="Looking For a Blood.html">Blood Availability</a></li>
+                    <li><a href="#">Blood Bank Directory</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Want to Donate Blood</a></li>
+                    <li><a href="#">Blood Donation Camps</a></li>
+                    <li><a href="#">Donor Login</a></li>
+                    <li><a href="#">About Blood Donation</a></li>
+                    <li><a href="#">Register VBD Camp</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Other Links</h3>
+                <ul>
+                    <li><a href="#">Blood Bank Login</a></li>
+                    <li><a href="#">Add your Blood Bank</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <div class="contact-row"><i class="fa-solid fa-location-dot"></i> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</div>
+                <div class="contact-row"><i class="fa-solid fa-phone"></i> +91-869-011-0011</div>
+                <div class="contact-row"><i class="fa-solid fa-envelope"></i> bookingorgans@gmail.com</div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2008–2025 Organs booking service. All Rights Reserved</p>
+            <div class="socials">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-solid fa-rss"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

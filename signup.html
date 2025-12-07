@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Profile - Blood Donor Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- GLOBAL STYLES --- */
+        :root {
+            --primary-red: #c91c1c;
+            --dark-red: #a81212;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #fff; color: var(--text-dark); display: flex; flex-direction: column; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- HEADER & FOOTER (Shared) --- */
+        header { background-color: var(--primary-red); color: white; padding: 15px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-size: 2rem; display: flex; align-items: center; }
+        .nav-links { display: flex; gap: 20px; font-weight: 500; }
+        .search-bar { padding: 6px 10px; border-radius: 4px; border: none; background: #ccc; width: 200px; }
+        
+        footer { background-color: var(--primary-red); color: white; margin-top: auto; padding-top: 40px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; padding: 0 20px 40px; }
+        .footer-col h3 { font-size: 1.1rem; margin-bottom: 20px; }
+        .footer-col ul li { margin-bottom: 10px; font-size: 0.9rem; }
+        .contact-row { display: flex; gap: 10px; margin-bottom: 15px; font-size: 0.9rem; }
+        .copyright { border-top: 1px solid rgba(255,255,255,0.3); padding: 20px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; font-size: 0.85rem; }
+        .socials a { margin-left: 15px; font-size: 1.2rem; }
+
+        /* --- PROFILE PAGE SPECIFIC STYLES --- */
+        .profile-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            width: 100%;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #000;
+        }
+
+        .content-split {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start; /* Align top */
+            gap: 60px;
+        }
+
+        /* Left Side Form */
+        .profile-form {
+            flex: 1;
+        }
+
+        .form-subtitle {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .form-note {
+            font-size: 0.8rem;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        /* The Underlined Input Style */
+        .line-input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #999;
+            padding: 8px 0;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .line-input:focus {
+            border-bottom: 2px solid var(--primary-red);
+        }
+
+        .btn-verify {
+            background-color: #b71c1c;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 25px;
+        }
+
+        .btn-create {
+            background-color: #b71c1c;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* Right Side Image */
+        .image-side {
+            flex: 0.8;
+            text-align: center;
+            padding-top: 40px;
+        }
+
+        .image-side img {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+        }
+
+        .image-caption {
+            color: #b71c1c;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: block;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .content-split { flex-direction: column-reverse; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo"><i class="fa-solid fa-hand-holding-heart"></i></div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Looking For Blood</a></li>
+                <li><a href="#">Organ Donation</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Search">
+                <i class="fa-solid fa-user" style="margin-left: 15px;"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="profile-container">
+        <h1 class="page-title">Donor Profile</h1>
+
+        <div class="content-split">
+            <div class="profile-form">
+                <h3 class="form-subtitle">Please Enter Your Details</h3>
+                <p class="form-note">The Email And Password Used To Create A Donor Profile For This App Will Also Automatically Become Your Website Appointment Login</p>
+
+                <form>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" class="line-input">
+                    </div>
+
+                    <button type="button" class="btn-verify">Send Verification Code</button>
+
+                    <div class="input-group">
+                        <label>New Password</label>
+                        <input type="password" class="line-input">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Confirm New Password</label>
+                        <input type="password" class="line-input">
+                    </div>
+
+                    <div class="input-group">
+                        <label>First Name</label>
+                        <input type="text" class="line-input">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Last Name</label>
+                        <input type="text" class="line-input">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Date Of Birth (Dd/Mm/Yyyy)</label>
+                        <input type="text" class="line-input">
+                    </div>
+
+                    <button type="submit" class="btn-create">Create Profile</button>
+                </form>
+            </div>
+
+            <div class="image-side">
+                <span class="image-caption">YOUR BLOOD SAVES LIVES</span>
+                <img src="https://images.unsplash.com/photo-1623945417935-8664161947b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Heart made of healthy food">
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Looking for Blood</a></li>
+                    <li><a href="#">Blood Availability</a></li>
+                    <li><a href="#">Blood Bank Directory</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Want to Donate Blood</a></li>
+                    <li><a href="#">Blood Donation Camps</a></li>
+                    <li><a href="#">Donor Login</a></li>
+                    <li><a href="#">About Blood Donation</a></li>
+                    <li><a href="#">Register VBD Camp</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Other Links</h3>
+                <ul>
+                    <li><a href="#">Blood Bank Login</a></li>
+                    <li><a href="#">Add your Blood Bank</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <div class="contact-row"><i class="fa-solid fa-location-dot"></i> 8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</div>
+                <div class="contact-row"><i class="fa-solid fa-phone"></i> +91-869-011-0011</div>
+                <div class="contact-row"><i class="fa-solid fa-envelope"></i> bookingorgans@gmail.com</div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2008–2025 Organs booking service. All Rights Reserved</p>
+            <div class="socials">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-solid fa-rss"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
